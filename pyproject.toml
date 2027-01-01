@@ -1,0 +1,32 @@
+[project]
+name = "nasem-2021-nutrient-evaluation"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "sabdazafran", email = "abiyusabda093@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168.3",
+    "nasem-dairy>=1.0.2",
+    "numpy>=1.26.4",
+    "pandas>=2.3.3",
+    "pydantic>=2.14.4",
+    "streamlit>=1.68.0",
+    "uvicorn[standard]>=0.58.0",
+]
+
+[project.scripts]
+nasem-2021-nutrient-evaluation = "nasem_2021_nutrient_evaluation:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=7.4.4,<8.0.0",
+    "ruff>=0.17.8",
+]
