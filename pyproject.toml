@@ -30,3 +30,14 @@ dev = [
     "pytest>=7.4.4,<8.0.0",
     "ruff>=0.17.8",
 ]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

@@ -11,6 +11,40 @@ output = nd.nasem(
     infusion_input=infusion,
 )
 
+# Inspect nutrient contributions from individual feed ingredients
+
+feed_variables = [
+    "Fd_CPIn",
+    "Fd_RDP",
+    "Fd_RDPIn",
+    "Fd_RUP",
+    "Fd_RUPIn",
+    "Fd_idRUPIn",
+]
+
+for variable in feed_variables:
+    print(f"\n=== {variable} ===")
+    print(output.get_value(variable))
+
+
+# Inspect total diet and animal protein values
+
+diet_variables = [
+    "Dt_CPIn",
+    "Dt_RDPIn",
+    "Dt_RUPIn",
+    "Dt_idRUPIn",
+    "An_RDPIn_g",
+    "An_RUPIn_g",
+    "An_MPIn_g",
+    "An_MPuse_g_Trg",
+]
+
+for variable in diet_variables:
+    print(f"\n{variable}:")
+    print(output.get_value(variable))
+
+
 # Inspect RDP results
 print("\n=== RDP VARIABLES ===")
 print(output.search("RDP"))
